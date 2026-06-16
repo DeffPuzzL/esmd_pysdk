@@ -1,80 +1,82 @@
 # esmd-pysdk
 
-Asyncio-based Python driver for esmdMQ. This project lives at the repo root and is parallel to `drivers/`.
+[English README](./README.en.md)
 
-## Requirements
+基于 asyncio 的 esmdMQ Python 驱动。该项目位于仓库根目录，与 `drivers/` 平级。
+
+## 环境要求
 
 - Python 3.10+
-- `lz4` (see `requirements.txt` or `pyproject.toml`)
+- `lz4`（见 `requirements.txt` 或 `pyproject.toml`）
 
-## Quick Start
+## 快速开始
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Install from PyPI:
+从 PyPI 安装：
 
 ```bash
 pip install esmd-pysdk
 ```
 
-Check installed SDK version:
+查看已安装 SDK 版本：
 
 ```bash
 python -c "import esmd_pysdk; print(esmd_pysdk.__version__)"
 ```
 
-Producer example:
+生产示例：
 
 ```bash
 python examples/producer.py
 ```
 
-Consumer example:
+消费示例：
 
 ```bash
 python examples/consumer.py
 ```
 
-Query example:
+查询示例：
 
 ```bash
 python examples/query.py
 ```
 
-Matrix example:
+矩阵查询示例：
 
 ```bash
 python examples/matrix.py
 ```
 
-Delete example:
+删除示例：
 
 ```bash
 python examples/delete.py
 ```
 
-Schedule example (DelayTime + Punctual):
+定时投递示例（DelayTime + Punctual）：
 
 ```bash
 python examples/schedule.py
 ```
 
-## Notes
+## 说明
 
-- JSON serialization is canonicalized (sorted keys, compact separators) to keep hash routing consistent with Go.
-- Driver uses asyncio; call APIs inside an event loop.
-- Producer schedule:
-  - `ScheduleMode.SERVER_TIME`: 服务端当前时间（默认）
-  - `ScheduleMode.DELAY_TIME`: 延迟投递，参数单位为毫秒（例如 `2000`）
-  - `ScheduleMode.PUNCTUAL`: 绝对时间投递，参数为 Unix 毫秒时间戳（例如 `int(time.time() * 1000) + 5000`）
-- Consumer delay:
-  - `DelayMode.BASE_SERVER`: 基于服务端时间消费（推荐默认）
-  - `DelayMode.IGNORE_DELAY`: 忽略延迟立即消费
-  - `DelayMode.TIME_DELAY`: 指定延迟窗口（毫秒）
+- JSON 序列化使用规范化输出（键排序、紧凑分隔符），保证与 Go 驱动的哈希路由一致。
+- 驱动基于 asyncio，请在事件循环中调用相关 API。
+- Producer 的 schedule：
+  - `ScheduleMode.SERVER_TIME`：服务端当前时间（默认）
+  - `ScheduleMode.DELAY_TIME`：延迟投递，参数单位为毫秒（例如 `2000`）
+  - `ScheduleMode.PUNCTUAL`：绝对时间投递，参数为 Unix 毫秒时间戳（例如 `int(time.time() * 1000) + 5000`）
+- Consumer 的 delay：
+  - `DelayMode.BASE_SERVER`：基于服务端时间消费（推荐默认）
+  - `DelayMode.IGNORE_DELAY`：忽略延迟立即消费
+  - `DelayMode.TIME_DELAY`：指定延迟窗口（毫秒）
 
-## Recommended Demo Flow
+## 推荐演示流程
 
 ```bash
 # 1) 先写入一条固定索引数据
@@ -88,12 +90,12 @@ python examples/matrix.py
 python examples/delete.py
 ```
 
-## Release Notes
+## 发布说明
 
-- Version is managed in `pyproject.toml` (`[project].version`).
-- Release guide: `RELEASING.md` (TestPyPI -> PyPI).
+- 版本由 `pyproject.toml` 中 `[project].version` 管理。
+- 发布指引见 `RELEASING.md`（TestPyPI -> PyPI）。
 
-Pre-release checklist:
+发布前检查：
 
 ```bash
 # 1) version check
