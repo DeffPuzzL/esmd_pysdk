@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "esmd-pysdk"
+version = "0.1.0"
+description = "Asyncio-based Python driver for esmdMQ"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Liu Zhenhao" }
+]
+keywords = ["esmd", "mq", "asyncio", "sdk", "message-queue"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "lz4",
+]
+
+[project.urls]
+Homepage = "https://pypi.org/project/esmd-pysdk/"
+Repository = "https://pypi.org/project/esmd-pysdk/"
+Documentation = "https://pypi.org/project/esmd-pysdk/"
+
+[tool.hatch.build]
+exclude = [
+    "RELEASING.md",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
